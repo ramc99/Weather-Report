@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+</head>
+<body>
+  <div class="container">
+    <h1>&#127748; Weather App</h1>
+
+    <form method="POST">
+      <div class="search-bar">
+        <input type="text" name="city" placeholder="Enter city name (e.g. Bengaluru)" required autofocus />
+        <button type="submit">Search</button>
+      </div>
+    </form>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if weather %}
+    <div class="weather-wrap">
+
+      <!-- Header -->
+      <div class="card header-card">
+        <div class="location">
+          <h2>{{ weather.city }}</h2>
+          <p class="sub-location">{{ weather.region }}, {{ weather.country }}</p>
+          <p class="coords">{{ weather.latitude }}° N, {{ weather.longitude }}° E</p>
+        </div>
+        <div class="main-temp">
+          <div class="temp">{{ weather.temp_c }}°C <span class="temp-f">/ {{ weather.temp_f }}°F</span></div>
+          <div class="feels">Feels like {{ weather.feels_like_c }}°C / {{ weather.feels_like_f }}°F</div>
+          <div class="desc">{{ weather.description }}</div>
+          <div class="observed">Observed: {{ weather.observed_at }}</div>
+        </div>
+      </div>
+
+      <!-- Today's Forecast -->
+      <div class="section-title">Today's Forecast</div>
+      <div class="grid-3">
+        <div class="stat-card">
+          <span class="icon">&#8593;</span>
+          <span class="stat-label">Max Temp</span>
+          <span class="stat-value">{{ weather.max_temp_c }}°C / {{ weather.max_temp_f }}°F</span>
+        </div>
+        <div class="stat-card">
+          <span class="icon">&#8595;</span>
+          <span class="stat-label">Min Temp</span>
+          <span class="stat-value">{{ weather.min_temp_c }}°C / {{ weather.min_temp_f }}°F</span>
+        </div>
+        <div class="stat-card">
+          <span class="icon">&#127774;</span>
+          <span class="stat-label">Avg Temp</span>
+          <span class="stat-value">{{ weather.avg_temp_c }}°C</span>
+        </div>
+        <div class="stat-card">
+          <span class="icon">&#9728;</span>
+          <span class="stat-label">Sun Hours</span>
+          <span class="stat-value">{{ weather.sun_hours }} hrs</span>
+        </div>
+        <div class="stat-card">
+          <span class="icon">&#9728;&#65039;</span>
+          <span class="stat-label">UV Index (Day)</span>
+          <span class="stat-value">{{ weather.uv_index_day }}</span>
+        </div>
+        <div class="stat-card">
+          <span class="icon">&#127783;</span>
+          <span class="stat-label">Precipitation</span>
+          <span class="stat-value">{{ weather.precip_mm }} mm</span>
+        </div>
+      </div>
+
+      <!-- Atmosphere -->
+      <div class="section-title">Atmosphere</div>
+      <div class="grid-3">
+        <div class="stat-card">
+          <span class="icon">&#128167;</span>
+          <span class="stat-label">Humidity</span>
+          <span class="stat-value">{{ weather.humidity }}%</span>
+        </div>
+        <div class="stat-card">
+          <span class="icon">&#127760;</span>
+          <span class="stat-label">Pressure</span>
+          <span class="stat-value">{{ weather.pressure }} hPa</span>
+        </div>
+        <div class="stat-card">
+          <span class="icon">&#128065;</span>
+          <span class="stat-label">Visibility</span>
+          <span class="stat-value">{{ weather.visibility_km }} km</span>
+        </div>
+        <div class="stat-card">
+          <span class="icon">&#9729;</span>
+          <span class="stat-label">Cloud Cover</span>
+          <span class="stat-value">{{ weather.cloud_cover }}%</span>
+        </div>
+        <div class="stat-card">
+          <span class="icon">&#9728;</span>
+          <span class="stat-label">UV Index</span>
+          <span class="stat-value">{{ weather.uv_index }}</span>
+        </div>
+      </div>
+
+      <!-- Wind -->
+      <div class="section-title">Wind</div>
+      <div class="grid-3">
+        <div class="stat-card">
+          <span class="icon">&#127788;</span>
+          <span class="stat-label">Speed</span>
+          <span class="stat-value">{{ weather.wind_speed_kmph }} km/h / {{ weather.wind_speed_mph }} mph</span>
+        </div>
+        <div class="stat-card">
+          <span class="icon">&#129517;</span>
+          <span class="stat-label">Direction</span>
+          <span class="stat-value">{{ weather.wind_dir }} ({{ weather.wind_deg }}°)</span>
+        </div>
+      </div>
+
+      <!-- Astronomy -->
+      <div class="section-title">Astronomy</div>
+      <div class="grid-3">
+        <div class="stat-card">
+          <span class="icon">&#127751;</span>
+          <span class="stat-label">Sunrise</span>
+          <span class="stat-value">{{ weather.sunrise }}</span>
+        </div>
+        <div class="stat-card">
+          <span class="icon">&#127752;</span>
+          <span class="stat-label">Sunset</span>
+          <span class="stat-value">{{ weather.sunset }}</span>
+        </div>
+        <div class="stat-card">
+          <span class="icon">&#127761;</span>
+          <span class="stat-label">Moonrise</span>
+          <span class="stat-value">{{ weather.moonrise }}</span>
+        </div>
+        <div class="stat-card">
+          <span class="icon">&#127762;</span>
+          <span class="stat-label">Moonset</span>
+          <span class="stat-value">{{ weather.moonset }}</span>
+        </div>
+        <div class="stat-card">
+          <span class="icon">&#127769;</span>
+          <span class="stat-label">Moon Phase</span>
+          <span class="stat-value">{{ weather.moon_phase }}</span>
+        </div>
+        <div class="stat-card">
+          <span class="icon">&#128262;</span>
+          <span class="stat-label">Moon Illumination</span>
+          <span class="stat-value">{{ weather.moon_illumination }}%</span>
+        </div>
+      </div>
+
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
